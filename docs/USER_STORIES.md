@@ -45,3 +45,6 @@ _Nothing recorded yet._
 | JFP-T22 | 2026-10-31 | docs | closed | Update USER_STORIES.md | — |
 | JFP-T23 | 2026-11-02 | docs | open | Adopt MindAttic.Agency docs-site pipeline, publish README to GitHub Pages (HOUSE-LAW-14) | — |
 | JFP-T24 | 2026-11-02 | fix | closed | Movies/TV poster collages should draw from the whole library, not just recently added items | 0fa8d09 |
+| JFP-T25 | 2026-11-02 | fix | closed | Bughunt sweep, two passes: find and fix real bugs across tracked source (user request 2026-11-02) | — |
+| JFP-T26 | 2026-11-02 | fix | closed | Fix the open items the 2026-11-02 bughunt left for decision (exit nonzero on library failure, wording) | — |
+| JFP-T27 | 2026-11-10 | chore | closed | Crash recovery: commit the command-catalog sync (.agent/commands/*.md) and regenerated docs/USER_STORIES.md left uncommitted by the session crash | — |
