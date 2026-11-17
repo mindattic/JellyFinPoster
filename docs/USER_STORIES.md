@@ -30,7 +30,7 @@ _Nothing recorded yet._
 | JFP-T7 | 2026-10-16 | docs | closed | Update USER_STORIES.md | — |
 | JFP-T8 | 2026-10-18 | chore | open | Retire scripts/register_scheduled_task.ps1 and its README steps (job now in MindAttic.Scheduler M.SCHD-T7) | scheduled-task consolidation 2026-10-18 |
 | JFP-T9 | 2026-10-19 | chore | wont-do | Convert tracked source files to LF line endings via .gitattributes, per HOUSE-LAW-13 (low priority) | — |
-| JFP-T10 | 2026-10-20 | docs | open | Publish JellyFinPoster docs to GitHub Pages via the shared Agency DocFX pipeline: run adopt-docs-site.ps1 (README.md as home page, docs/*.md as articles, API reference only where the code builds in CI), enable Pages with build_type=workflow, set the repo homepage URL, retire tools/build-readme.ps1 and README.htm, confirm the docs Actions run is green and https://mindattic.github.io/JellyFinPoster/ returns 200. Depends on MAT-T8. | — |
+| JFP-T10 | 2026-10-20 | docs | closed | Publish JellyFinPoster docs to GitHub Pages via the shared Agency DocFX pipeline: run adopt-docs-site.ps1 (README.md as home page, docs/*.md as articles, API reference only where the code builds in CI), enable Pages with build_type=workflow, set the repo homepage URL, retire tools/build-readme.ps1 and README.htm, confirm the docs Actions run is green and https://mindattic.github.io/JellyFinPoster/ returns 200. Depends on MAT-T8. | — |
 | JFP-T11 | 2026-10-20 | fix | closed | bootstrap.ps1 writes .env with a UTF-8 BOM (Windows PowerShell Set-Content -Encoding utf8), so python-dotenv reads the first key as '\ufeffJF_URL' and every run exits 'Missing required environment variable: JF_URL' | 2df67d7 |
 | JFP-T12 | 2026-10-20 | fix | closed | Collage rounded corners never show: the mask only sets alpha, and upload's convert('RGB') drops alpha, so the JPEG keeps square poster corners; flatten onto black before saving | f4d0312 |
 | JFP-T13 | 2026-10-20 | fix | closed | A non-JSON 200 response (e.g. a reverse proxy login page at JF_URL) makes resp.json() raise outside the try in get_library_item_id/fetch_recent_item_ids, killing the whole run with a traceback that never reaches jellyfin_poster.log under pythonw | 9a5f84c |
@@ -43,8 +43,10 @@ _Nothing recorded yet._
 | JFP-T20 | 2026-10-31 | fix | wont-do | bootstrap.ps1 registers its own daily task alongside the Scheduler-managed \MindAttic\Scheduler\JellyFinPoster.Refresh, so posters would refresh twice a day; it should reuse or replace the Scheduler task | dup of JFP-T8 |
 | JFP-T21 | 2026-10-31 | chore | closed | Vault tab named after the repo: 'Jellyfin Poster' -> 'JellyFinPoster' | M.VALT-T78 c2b3c40 |
 | JFP-T22 | 2026-10-31 | docs | closed | Update USER_STORIES.md | — |
-| JFP-T23 | 2026-11-02 | docs | open | Adopt MindAttic.Agency docs-site pipeline, publish README to GitHub Pages (HOUSE-LAW-14) | — |
+| JFP-T23 | 2026-11-02 | docs | closed | Adopt MindAttic.Agency docs-site pipeline, publish README to GitHub Pages (HOUSE-LAW-14) | — |
 | JFP-T24 | 2026-11-02 | fix | closed | Movies/TV poster collages should draw from the whole library, not just recently added items | 0fa8d09 |
 | JFP-T25 | 2026-11-02 | fix | closed | Bughunt sweep, two passes: find and fix real bugs across tracked source (user request 2026-11-02) | — |
 | JFP-T26 | 2026-11-02 | fix | closed | Fix the open items the 2026-11-02 bughunt left for decision (exit nonzero on library failure, wording) | — |
 | JFP-T27 | 2026-11-10 | chore | closed | Crash recovery: commit the command-catalog sync (.agent/commands/*.md) and regenerated docs/USER_STORIES.md left uncommitted by the session crash | — |
+| JFP-T28 | 2026-11-10 | chore | closed | Adopt the shared docs-site pipeline: turn on GitHub Pages | — |
+| JFP-T29 | 2026-11-17 | docs | closed | Update USER_STORIES.md | — |
