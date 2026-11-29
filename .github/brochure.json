@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "tool",
+  "tagline": "Library tiles that show what is actually in your library.",
+  "summary": "JellyFinPoster redraws your Jellyfin Movies, TV, Books and Music tiles as poster collages built from your own server's artwork, once a day, without you lifting a finger.",
+  "pitchTitle": "Your library, on the front door",
+  "pitch": [
+    "Jellyfin's library tiles are usually a static icon or whatever image you set once and forgot. JellyFinPoster replaces each one with a grid of up to ten real posters from that library, under a bold label, so opening Jellyfin shows you what is on the shelves before you click anything.",
+    "It is one small Python script. It finds each library by its collection type, samples posters through the Jellyfin API, composes the collage with Pillow and uploads it as the library's Primary image. Because the image lives on the server, every client (browser, phone, tablet, TV app) sees the new tile at once.",
+    "It is built to run unattended and to never make things worse. Duplicate and near-blank posters are dropped, a library with fewer than three usable posters keeps its current image, and any failed lookup, fetch or upload ends the run with a nonzero exit code so the scheduler's retries kick in.",
+    "Nothing leaves your network. Every poster comes from your own Jellyfin server; no TMDB lookups, no third-party artwork, no accounts to create."
+  ],
+  "audience": [
+    { "title": "Jellyfin home-server owners", "text": "Get living library tiles that change with your collection instead of a fixed icon." },
+    { "title": "Households sharing one server", "text": "Everyone on every device sees the refreshed tiles, with nothing to install on their side." },
+    { "title": "People who hate busywork", "text": "Set it up once with a double-click and the artwork maintains itself every night." }
+  ],
+  "features": [
+    { "title": "Four libraries, one run", "text": "Movies, TV Shows, Books and Music are redrawn together and labelled **MOVIES**, **TV**, **BOOKS** and **MUSIC**." },
+    { "title": "Finds your libraries itself", "text": "Libraries are matched by Jellyfin collection type (`movies`, `tvshows`, `books`, `music`), with display names only as a fallback. No manual `ParentId` hunting." },
+    { "title": "Fresh every time", "text": "Movies and TV draw a random sample from the whole library; Books and Music use recent additions. Results are shuffled, so the grid changes from run to run." },
+    { "title": "Clean grids", "text": "Posters are de-duplicated by an MD5 hash of the image bytes, near-blank images are rejected, and rows shrink to fit a partial batch so there are no empty slots." },
+    { "title": "Never breaks a tile", "text": "If a library has fewer than three usable posters, it is skipped and keeps the image it already had." },
+    { "title": "A readable label", "text": "Bundled Noto Sans Bold, auto-sized to fit, white with a black outline on a translucent banner, with rounded corners on the finished JPEG." },
+    { "title": "One double-click setup", "text": "`Start.bat` installs Python if needed (per-user, no admin), installs dependencies, asks for your server URL and API key, and runs the first refresh straight away." },
+    { "title": "Fails loudly, retries cleanly", "text": "Any lookup, fetch or upload failure ends the run nonzero, so a scheduled run retries instead of silently doing nothing. Everything is logged to the console and `jellyfin_poster.log`." },
+    { "title": "Settings kept out of the repo", "text": "The server URL and library names live in MindAttic Vault, the API key in its shared `jellyfin` key; an untracked `.env` is imported once and stays as a fallback." }
+  ],
+  "stepsTitle": "What happens on each run",
+  "steps": [
+    { "title": "Find the libraries", "text": "`GET /Library/VirtualFolders` locates Movies, TV, Books and Music by collection type." },
+    { "title": "Collect posters", "text": "`GET /Items` samples candidates with three times the headroom needed, then `GET /Items/{id}/Images/Primary` fetches artwork until ten good posters are in hand." },
+    { "title": "Compose the collage", "text": "Pillow fits each poster to 500 x 750, lays out up to 5 x 2, draws the banner and label, and rounds the corners." },
+    { "title": "Upload the tile", "text": "The JPEG goes back to `POST /Items/{libraryId}/Images/Primary`, and every Jellyfin client shows it immediately." }
+  ],
+  "quickstart": {
+    "title": "Run it by hand",
+    "text": "On Windows, double-clicking `Start.bat` does all of this for you. The manual path needs Python 3.10 or newer, your Jellyfin URL and an API key from Dashboard, Advanced, API Keys.",
+    "lang": "shell",
+    "code": "git clone https://github.com/mindattic/JellyFinPoster.git\ncd JellyFinPoster\npip install -r requirements.txt\ncopy .env.example .env\n# set JF_URL=http://<YOUR_JELLYFIN_HOST>:8096 and JF_API_KEY=<YOUR_API_KEY> in .env\npython jellyfin_poster.py"
+  },
+  "stack": ["Python 3.10+", "Pillow", "Jellyfin API", "Windows"],
+  "ecosystem": {
+    "text": [
+      "JellyFinPoster is a small, self-contained member of the MindAttic family. Its settings and API key come from MindAttic.Vault, and its nightly run is a MindAttic.Scheduler job, `JellyFinPoster.Refresh`.",
+      "The script itself stays deliberately simple: it runs once and exits, leaving the timing to whatever scheduler calls it."
+    ],
+    "related": [
+      { "name": "MindAttic.Vault", "text": "Holds the server URL, library names and API key" },
+      { "name": "MindAttic.Scheduler", "text": "Runs the nightly refresh" },
+      { "name": "MediaButler", "text": "Another tool for the home media library" }
+    ]
+  },
+  "status": {
+    "stage": "Working",
+    "headline": "Refreshing all four libraries every night",
+    "text": "The refresh works today: all four tiles redraw, Movies and TV sample the whole library, settings come from Vault, and a MindAttic.Scheduler job runs it nightly. What remains is picking the right library when two share a type, retiring the older Windows scheduled task so the Scheduler is the only runner, settling the deploy story and bringing the README up to date.",
+    "milestone": "JellyFinPoster unattended refresh: the nightly Scheduler job is the only runner and all four library tiles refresh on their own."
+  },
+  "callToAction": "Give your library tiles a pulse"
+}
