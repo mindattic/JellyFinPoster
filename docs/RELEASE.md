@@ -30,13 +30,15 @@ from the server's own artwork, once a day, unattended.
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
 | 900 | JFP-T32 Reliable refresh | Right library when two share a type; Scheduler is the only runner | JFP-T34 Library selection (990), JFP-T35 Scheduler hand-off (980) |
-| 800 | JFP-T33 Ship and document | Settled deploy plan and a current README | JFP-T36 Deploy plan (890), JFP-T37 Docs current (880) |
+| 800 | JFP-T33 Ship and document | Settled deploy plan and a current docs/overview.md | JFP-T36 Deploy plan (890), JFP-T37 Docs current (880, the polish-and-release step) |
 
-## 5. Out of scope (not before this milestone)
-- New layouts, themes, more libraries or per-library styling.
-- Artwork from outside Jellyfin (TMDB and similar).
-- Linux or macOS scheduling.
-- Open-ended loops: whole-suite reruns, repo-wide cleanups and exhaustive bughunts (JFP-T4, JFP-T5, JFP-T30).
+The complete product, built and unbuilt, is in [`docs/SPEC.md`](SPEC.md). MS-35 is the finished product: there is no
+milestone after it.
+
+## 5. Out of scope
+Nothing is deferred: everything outside MS-35 is permanently out of the product and listed under **Never in the
+product** in [`docs/SPEC.md`](SPEC.md) §2.2 (layouts and themes, outside artwork, own or non-Windows scheduling,
+open-ended loops).
 
 ## 6. Current verified state
 - Four libraries refresh; Movies/TV sample the whole library (0fa8d09); collection type wins over name (b697d58);
@@ -47,3 +49,6 @@ from the server's own artwork, once a day, unattended.
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/code/git log/tickets; Legion vote: **Approve**, plurality quorum, 9/9 voters, consensus 0.78. Dissent: one voter called the deploy plan and docs non-essential (kept: the deploy decision is a portfolio-wide R: requirement and the README is stale about Vault and the Scheduler).
 - Triage: 8 open → done 1 (JFP-T15), duplicate 0, wont-do 3, kept 4; 0 new tasks.
+- 2026-11-30 — MAT-T360 consolidation: 10 open → done 0, superseded 0, wont-do 0, kept 10; spec: built 10, active 4,
+  next milestones 0 stories (MS-35 is the finished product). JFP-T6 now targets docs/overview.md (the README is a
+  generated pointer).

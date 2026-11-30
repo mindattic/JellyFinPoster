@@ -124,8 +124,16 @@ Every request carries the API key in the `X-Emby-Token` header.
 - A library with fewer than 3 usable posters is skipped and keeps its current image.
 - `bootstrap.ps1` writes only the Movies and TV name fallbacks into a new `.env`; Books and Music use their built-in defaults unless you add them.
 
+## Scope
+
+The complete product, every epic, feature and story built or still to build, is in [SPEC.md](SPEC.md), including
+what is never in the product. The current finish line is [RELEASE.md](RELEASE.md) (MS-35, which is also the finished
+product).
+
 ## Documentation
 
+- [SPEC.md](SPEC.md): the complete product specification.
+- [RELEASE.md](RELEASE.md): the current milestone and its epics.
 - [AGENTS.md](../AGENTS.md): entry point for AI agents working in this repo; it points at the shared MindAttic agent standard.
 
 ## License

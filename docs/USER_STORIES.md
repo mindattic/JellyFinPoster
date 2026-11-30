@@ -26,7 +26,7 @@ _Nothing recorded yet._
 | JFP-T3 | 2026-10-16 | chore | closed | Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing | 9a5f84c |
 | JFP-T4 | 2026-10-16 | chore | wont-do | Run the full unit test suite and fix every failure (each under its own fix ticket) until it passes; put the passing run in --ref. No test project: close this wont-do saying so | portfolio reset: open-ended whole-suite rerun loop |
 | JFP-T5 | 2026-10-16 | chore | wont-do | Clean up code and docs: remove dead code, stale comments and outdated or duplicated docs, and simplify where behaviour doesn't change (/simplify); tests stay green | portfolio reset: open-ended repo-wide cleanup |
-| JFP-T6 | 2026-10-16 | docs | open | Bring README.md up to date with the code as it is now: settings and key in MindAttic Vault (.env only imported once / fallback), the nightly run is the MindAttic.Scheduler job JellyFinPoster.Refresh (no Windows task or register script after JFP-T8), the library pick rule from JFP-T14, and the deploy decided in JFP-T31; follow codex-standard/README-STYLE.md. | user request 2026-10-16: approved repo sweep |
+| JFP-T6 | 2026-10-16 | docs | open | Bring docs/overview.md (the former README; README.md is now a generated wiki pointer) up to date with the code: settings and key in MindAttic Vault (.env only imported once / fallback), the nightly run is the MindAttic.Scheduler job JellyFinPoster.Refresh (no Windows task or register script after JFP-T8), the library pick rule from JFP-T14, and the deploy decided in JFP-T31. | user request 2026-10-16: approved repo sweep |
 | JFP-T7 | 2026-10-16 | docs | closed | Update USER_STORIES.md | — |
 | JFP-T8 | 2026-10-18 | chore | open | Retire scripts/register_scheduled_task.ps1 and its README steps (job now in MindAttic.Scheduler M.SCHD-T7) | scheduled-task consolidation 2026-10-18 |
 | JFP-T9 | 2026-10-19 | chore | wont-do | Convert tracked source files to LF line endings via .gitattributes, per HOUSE-LAW-13 (low priority) | — |
@@ -58,3 +58,22 @@ _Nothing recorded yet._
 | JFP-T35 | 2026-11-27 | feature | open | Retire the Windows scheduled task in favour of the Scheduler job. | — |
 | JFP-T36 | 2026-11-27 | feature | open | Decide and wire how JellyFinPoster ships. | — |
 | JFP-T37 | 2026-11-27 | feature | open | README and BIBLE describe the script as it is. | — |
+| JFP-T38 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 6327b91 |
+| JFP-T39 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| JFP-T40 | 2026-11-30 | feature | closed | Built: Library tile refresh | built: MAT-T391 spec |
+| JFP-T41 | 2026-11-30 | feature | closed | Built: Collage from Jellyfin artwork | built: MAT-T391 spec |
+| JFP-T42 | 2026-11-30 | feature | closed | As the owner, I want the Movies, TV Shows, Books and Music tiles rebuilt as poster collages on every run, so that every Jellyfin client shows fresh tiles. | built: jellyfin_poster.py run(); 9195d40 |
+| JFP-T43 | 2026-11-30 | feature | closed | As the owner, I want Movies and TV sampled at random from the whole library and Books and Music from recent additions, so that the tiles show the breadth of the collection. | built: 0fa8d09 (JFP-T24) |
+| JFP-T44 | 2026-11-30 | feature | closed | As the owner, I want duplicate posters dropped by content hash and near-blank images rejected, and a library with fewer than 3 usable posters left alone, so that a tile is never broken. | built: 8764a42; JFP-LAW-1 |
+| JFP-T45 | 2026-11-30 | feature | closed | As the owner, I want each collage to carry the library name in Noto Sans Bold on a translucent banner with rounded corners, so that tiles read clearly. | built: e844b6a, 923a0af, f4d0312 (JFP-T12) |
+| JFP-T46 | 2026-11-30 | feature | closed | As the owner, I want the finished JPEG uploaded as the library Primary image over the Jellyfin API, so that no plugin is needed. | built: upload_library_image(); aa139e7 |
+| JFP-T47 | 2026-11-30 | feature | closed | Built: Unattended operation | built: MAT-T391 spec |
+| JFP-T48 | 2026-11-30 | feature | closed | Built: Runs unattended | built: MAT-T391 spec |
+| JFP-T49 | 2026-11-30 | feature | closed | As the owner, I want any lookup, fetch or upload failure to end the run nonzero, so that the scheduled retries fire. | built: 0112f9b (JFP-T26); JFP-LAW-2 |
+| JFP-T50 | 2026-11-30 | feature | closed | As the owner, I want each library found by collection type before display name, and a non-JSON server reply logged instead of crashing, so that the right tile is updated. | built: b697d58 (JFP-T25), 9a5f84c (JFP-T13) |
+| JFP-T51 | 2026-11-30 | feature | closed | As the owner, I want Start.bat to install Python requirements, prompt for settings and do a first run, so that setup takes one step. | built: 41db6b5, b2f76fb, 2df67d7 (JFP-T11) |
+| JFP-T52 | 2026-11-30 | feature | closed | Built: Brochure page | built: MAT-T391 spec |
+| JFP-T53 | 2026-11-30 | feature | wont-do | r | MAT-T360: script slip, junk ticket; replaced by a proper story |
+| JFP-T54 | 2026-11-30 | feature | wont-do | s | MAT-T360: script slip, junk ticket; replaced by a proper story |
+| JFP-T55 | 2026-11-30 | feature | wont-do | u | MAT-T360: script slip, junk ticket; replaced by a proper story |
+| JFP-T56 | 2026-11-30 | feature | closed | As a visitor, I want a one-page brochure for JellyFinPoster, so that I can see what it does. | built: 6327b91 (JFP-T38) |
