@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+
+**Place in the ecosystem:** A product (App) in `docs/ECOSYSTEM.md` §2.2: the poster collages on the owner's Jellyfin library tiles.
 JellyFinPoster is a small Python script for the owner's own Jellyfin server. Once a day, run by MindAttic.Scheduler,
 it rebuilds the Movies, TV Shows, Books and Music library tiles as poster collages made from the server's own
 artwork and uploads each as the library's Primary image. The finished product refreshes all four tiles unattended,
@@ -106,9 +108,9 @@ The refresh picks the right libraries and runs only from MindAttic.Scheduler.
   gone, so that the Scheduler job `JellyFinPoster.Refresh` is the only runner.
   Acceptance: Given a fresh `Start.bat` run, when it finishes, then no `\MindAttic\JellyFinPoster` task exists.
 
-### E4. Ship and document — JFP-T33 — MS-35
+### E4. JellyFinPoster 1.0 shipped — JFP-T33 — MS-35
 A settled deploy plan and docs that match the code.
-#### F4.1 Deploy plan — JFP-T36 — MS-35 (890)
+#### F4.1 Ships like every app — JFP-T36 — MS-35 (890)
 - **T4.1.1 Decide and wire how JellyFinPoster ships** — JFP-T31 — MS-35
   As the owner, I want a `.agent/publish.json` that either packages the script to
   `R:\MindAttic\Apps\JellyFinPoster\{Debug,Release}` with the shared run menu, or records `kind none` with the
@@ -129,6 +131,7 @@ A settled deploy plan and docs that match the code.
   (JFP-LAW-2).
 
 ## 6. Interfaces and dependencies
+- **Platform concerns** (docs/ECOSYSTEM.md §2.1): Credentials and settings: MindAttic.Vault. Scheduled jobs: MindAttic.Scheduler (its only runner). Shipping: the shared run menu.
 - **Jellyfin HTTP API:** `GET /Library/VirtualFolders`, `GET /Items`, `GET /Items/{id}/Images/Primary`,
   `POST /Items/{libraryId}/Images/Primary`.
 - **MindAttic Vault:** the `JellyFinPoster` settings app and the shared `jellyfin` named key (`vault.py`).
@@ -144,3 +147,4 @@ A settled deploy plan and docs that match the code.
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, docs/overview.md, the code, the commit log and the ticket history; MS-35 is the finished product; layouts, outside artwork and own scheduling moved to the Never list | MAT-T391 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed (JFP-T33, T36), 0 buckets dissolved, 3 requires added (0 cross-repo), 0 platform re-points | MAT-T470 |

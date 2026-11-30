@@ -53,10 +53,10 @@ _Nothing recorded yet._
 | JFP-T30 | 2026-11-24 | fix | wont-do | Hunt the whole repo for real bugs with no time limit and fix every confirmed one | portfolio reset: open-ended exhaustive bughunt loop |
 | JFP-T31 | 2026-11-26 | feature | open | JellyFinPoster has no exe project (it is the Python script jellyfin_poster.py run by Start.bat), so Get-Plan finds nothing to deploy: decide how it ships, either a .agent\publish.json kind script that packages it (e.g. PyInstaller) into R:\MindAttic\Apps\JellyFinPoster\{Debug,Release} plus the shared run menu, or kind none with the reason noted. Outcome: Get-Plan returns that plan and, if it deploys, Redeploy leaves a launching exe in both folders | — |
 | JFP-T32 | 2026-11-27 | feature | open | The refresh picks the right libraries and runs only from MindAttic.Scheduler. | — |
-| JFP-T33 | 2026-11-27 | feature | open | A settled deploy plan and a README that matches the code. | — |
+| JFP-T33 | 2026-11-27 | feature | open | JellyFinPoster 1.0 ships through the standard run path with docs that describe the script as it is | — |
 | JFP-T34 | 2026-11-27 | feature | open | Pick the configured library when two share a collection type. | — |
 | JFP-T35 | 2026-11-27 | feature | open | Retire the Windows scheduled task in favour of the Scheduler job. | — |
-| JFP-T36 | 2026-11-27 | feature | open | Decide and wire how JellyFinPoster ships. | — |
+| JFP-T36 | 2026-11-27 | feature | open | JellyFinPoster installs and runs the way every MindAttic program does | — |
 | JFP-T37 | 2026-11-27 | feature | open | README and BIBLE describe the script as it is. | — |
 | JFP-T38 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 6327b91 |
 | JFP-T39 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |

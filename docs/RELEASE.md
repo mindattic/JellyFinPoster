@@ -30,7 +30,7 @@ from the server's own artwork, once a day, unattended.
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
 | 900 | JFP-T32 Reliable refresh | Right library when two share a type; Scheduler is the only runner | JFP-T34 Library selection (990), JFP-T35 Scheduler hand-off (980) |
-| 800 | JFP-T33 Ship and document | Settled deploy plan and a current docs/overview.md | JFP-T36 Deploy plan (890), JFP-T37 Docs current (880, the polish-and-release step) |
+| 800 | JFP-T33 JellyFinPoster 1.0 shipped | Settled deploy plan and a current docs/overview.md | JFP-T36 Ships like every app (890), JFP-T37 Docs current (880, the polish-and-release step) |
 
 The complete product, built and unbuilt, is in [`docs/SPEC.md`](SPEC.md). MS-35 is the finished product: there is no
 milestone after it.
