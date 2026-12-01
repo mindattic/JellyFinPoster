@@ -2,8 +2,8 @@
 (Movies / TV / Books / Music). Movies and TV draw a random sample from the whole
 library; Books and Music draw from the most recently added titles.
 
-Runs once per invocation; schedule repeat runs with an OS-level scheduler
-(see scripts/register_scheduled_task.ps1 for Windows Task Scheduler)."""
+Runs once per invocation; repeat runs are scheduled by MindAttic.Scheduler's
+JellyFinPoster.Refresh WatchDog job, not by a task this project registers itself."""
 import base64
 import hashlib
 import logging
