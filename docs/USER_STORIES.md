@@ -77,3 +77,4 @@ _Nothing recorded yet._
 | JFP-T54 | 2026-11-30 | feature | wont-do | s | MAT-T360: script slip, junk ticket; replaced by a proper story |
 | JFP-T55 | 2026-11-30 | feature | wont-do | u | MAT-T360: script slip, junk ticket; replaced by a proper story |
 | JFP-T56 | 2026-11-30 | feature | closed | As a visitor, I want a one-page brochure for JellyFinPoster, so that I can see what it does. | built: 6327b91 (JFP-T38) |
+| JFP-T57 | 2026-12-01 | feature | closed | jellyfin_poster.py is the one script that joins Library tile refresh (JFP-T40/JFP-T41's five stories: JFP-T42-T46) with Unattended operation (JFP-T47/JFP-T48's JFP-T19, JFP-T49, JFP-T50): one file, one entry point, two epics' worth of acceptance. | built membrane; joins JFP-T40 and JFP-T47; comb MAT-T484 |
