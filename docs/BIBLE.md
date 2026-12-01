@@ -46,11 +46,12 @@ and uploads it as that library's Primary image, run once a day unattended.
 - `vault.py` — standard-library-only Vault reader: settings, the `jellyfin` named key, the one-time `.env` import.
 - `bootstrap.ps1` / `Start.bat` — one double-click setup: Python, requirements, `.env`, first run.
 - `tests/test_vault_settings.py` — tests for `vault.py`.
+- `tests/test_library_lookup.py` — tests for `get_library_item_id`'s both-match/type-only/name-only pick order.
 - `fonts/NotoSans.ttf` — the label font.
 
 ### 4.2 Domain model (the nouns)
-- **Library** — a Jellyfin VirtualFolder, found by CollectionType (`movies`, `tvshows`, `books`, `music`), with the
-  display name as a fallback.
+- **Library** — a Jellyfin VirtualFolder: a both-match on CollectionType (`movies`, `tvshows`, `books`, `music`) and
+  the configured Name wins outright, else the first CollectionType-only match, else the first Name-only match.
 - **MEDIA** — the four library specs: item type, label, collection type, name, whole-library or newest sampling.
 - **Collage** — the finished JPEG (quality 85) for one library.
 
@@ -70,7 +71,8 @@ Inherits `MindAttic.HouseRules.md` by reference.
   (b697d58, JFP-T25); nonzero exit on failure and daily/four-library wording (0112f9b, JFP-T26); Vault settings
   (bce162d, JFP-T19).
 - The nightly run is a MindAttic.Scheduler job, `JellyFinPoster.Refresh`, which replaces the Windows scheduled task
-  (M.SCHD-T7, closed); `bootstrap.ps1` still registers the old task.
+  (M.SCHD-T7, closed); `bootstrap.ps1` no longer registers any task, and `scripts/register_scheduled_task.ps1` is
+  gone (JFP-T8, closed).
 
 ## 7. Active frontier {#JFP-§7}
 See `docs/RELEASE.md` for the milestone, its epics and what is out of scope.
