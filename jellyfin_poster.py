@@ -111,14 +111,24 @@ def get_library_item_id(collection_type, display_name):
         log.error("Failed to query Jellyfin libraries: %s", e)
         return None
 
-    # Collection type first; the display name is only a fallback, so a same-named library of
-    # another type listed earlier can't win over the real one.
+    # A folder matching both collection type and configured name wins outright, so two
+    # libraries of the same type (e.g. Movies + 4K Movies) can be told apart. Otherwise fall
+    # back to the first type match, then the first name match.
+    type_match = None
+    name_match = None
     for folder in folders:
-        if folder.get("CollectionType") == collection_type:
+        is_type_match = folder.get("CollectionType") == collection_type
+        is_name_match = folder.get("Name") == display_name
+        if is_type_match and is_name_match:
             return folder.get("ItemId")
-    for folder in folders:
-        if folder.get("Name") == display_name:
-            return folder.get("ItemId")
+        if is_type_match and type_match is None:
+            type_match = folder
+        if is_name_match and name_match is None:
+            name_match = folder
+    if type_match is not None:
+        return type_match.get("ItemId")
+    if name_match is not None:
+        return name_match.get("ItemId")
 
     log.error("Could not find a %s library named %r on the Jellyfin server", collection_type, display_name)
     return None
