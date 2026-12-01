@@ -24,7 +24,7 @@ JellyFinPoster pulls the artwork straight from Jellyfin itself and uploads the f
 
 - See what was just added the moment you open Jellyfin, right on the library tiles.
 - Stop maintaining library artwork by hand; a daily scheduled task does it for you.
-- Set it up with one double-click: `Start.bat` installs Python, asks for two values and schedules itself.
+- Set it up with one double-click: `Start.bat` installs Python and asks for two values.
 - Keep the tiles clean: duplicate artwork and blank posters are skipped, and a library with too few usable posters is left alone rather than given a broken collage.
 - Use your own server's artwork only; nothing is fetched from outside Jellyfin.
 
@@ -45,8 +45,7 @@ Double-click `Start.bat`. On each run it:
 1. Installs Python 3.10 or newer if it is not already present (per-user, no admin rights needed).
 2. Installs the project's dependencies (`requests`, `pillow`, `python-dotenv`).
 3. If `.env` does not exist yet, asks for `JF_URL` and `JF_API_KEY` right in the console (with a hint on where to find each) and creates `.env` from your answers.
-4. Registers a daily Windows Scheduled Task, `\MindAttic\JellyFinPoster\JellyfinPosterRefresh`, so the refresh keeps happening on its own.
-5. Runs the refresh once immediately, so you see it working right away.
+4. Runs the refresh once immediately, so you see it working right away.
 
 Then open Jellyfin: the library tiles show the new collages.
 
@@ -75,24 +74,6 @@ All settings live in `.env` (see `.env.example`).
 
 Library IDs are looked up automatically by collection type. Only set the library name variables if your libraries use non-default names and the automatic lookup does not find them.
 
-## The scheduled task
-
-`JellyfinPosterRefresh` runs daily at midnight via `pythonw.exe` (no console window), and catches up automatically if the PC was asleep or off at the scheduled time. If a run fails it retries up to 3 times, 5 minutes apart.
-
-To re-register it by hand (for example after moving the project folder), or to change its run time:
-
-```powershell
-.\scripts\register_scheduled_task.ps1 -Time "06:30"
-```
-
-The script also takes `-TaskName`, `-TaskPath` and `-PythonExe`. To remove the task:
-
-```powershell
-Unregister-ScheduledTask -TaskName JellyfinPosterRefresh -TaskPath '\MindAttic\JellyFinPoster\'
-```
-
-Because the task runs on this machine, this PC needs to be powered on and able to reach `JF_URL` at run time. If Jellyfin runs on a different machine or a NAS, that machine just needs to be reachable over the network; it does not run the script itself.
-
 ## How it works
 
 ```text
@@ -112,9 +93,8 @@ Every request carries the API key in the `X-Emby-Token` header.
 | Path | What it is |
 |---|---|
 | `Start.bat` | Double-click launcher; runs `bootstrap.ps1` |
-| `bootstrap.ps1` | Finds or installs Python, installs requirements, creates `.env`, registers the task, runs a refresh |
+| `bootstrap.ps1` | Finds or installs Python, installs requirements, creates `.env`, runs a refresh |
 | `jellyfin_poster.py` | The refresh: fetch, compose, upload |
-| `scripts/register_scheduled_task.ps1` | Registers the daily Windows Scheduled Task |
 | `fonts/NotoSans.ttf` | Label font |
 | `.env.example` | Configuration template |
 

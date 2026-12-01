@@ -44,8 +44,7 @@ and uploads it as that library's Primary image, run once a day unattended.
 ### 4.1 Modules
 - `jellyfin_poster.py` — the whole refresh (about 320 lines); `--write-settings-manifest` writes the Vault manifest.
 - `vault.py` — standard-library-only Vault reader: settings, the `jellyfin` named key, the one-time `.env` import.
-- `bootstrap.ps1` / `Start.bat` — one double-click setup: Python, requirements, `.env`, scheduled task, first run.
-- `scripts/register_scheduled_task.ps1` — registers `\MindAttic\JellyFinPoster\JellyfinPosterRefresh`.
+- `bootstrap.ps1` / `Start.bat` — one double-click setup: Python, requirements, `.env`, first run.
 - `tests/test_vault_settings.py` — tests for `vault.py`.
 - `fonts/NotoSans.ttf` — the label font.
 
