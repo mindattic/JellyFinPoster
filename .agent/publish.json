@@ -1,0 +1,4 @@
+{
+  "kind": "none",
+  "reason": "JellyFinPoster ships as a script, not a built app. Start.bat/bootstrap.ps1 is the one-time setup path a person double-clicks (installs Python, prompts for .env, first run); ongoing runs are MindAttic.Scheduler's JellyFinPoster.Refresh WatchDog job, which runs 'pythonw jellyfin_poster.py' directly against this repo's own checkout (see MindAttic.Scheduler/jobs.json), not a packaged exe. Nothing would ever launch an R:\\MindAttic\\Apps\\JellyFinPoster exe, so there is no deploy target for Get-Plan to produce."
+}
