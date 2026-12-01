@@ -147,4 +147,4 @@ A settled deploy plan and docs that match the code.
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, docs/overview.md, the code, the commit log and the ticket history; MS-35 is the finished product; layouts, outside artwork and own scheduling moved to the Never list | MAT-T391 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed (JFP-T33, T36), 0 buckets dissolved, 3 requires added (0 cross-repo), 0 platform re-points | MAT-T470 |
+| 2026-11-30 | MAT-T462 single-source pass: 2 renamed (JFP-T33, T36), 0 buckets dissolved, 3 requires added (0 cross-repo), 0 platform re-points | MAT-T470 |
