@@ -21,6 +21,6 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 |---|---|---|---|---|
 | `bootstrap.ps1` | accounted | JFP-T51 | assigned |  |
 | `jellyfin_poster.py` | accounted | JFP-T57 | assigned |  |
-| `scripts/register_scheduled_task.ps1` | accounted | JFP-T8 | assigned |  |
+| `tests/test_library_lookup.py` | accounted | JFP-T14 | history | JFP-T14 |
 | `tests/test_vault_settings.py` | accounted | JFP-T19 | history | JFP-T19 |
 | `vault.py` | accounted | JFP-T19 | history | JFP-T19 |
